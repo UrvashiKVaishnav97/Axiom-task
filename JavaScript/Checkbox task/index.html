@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Language Selector with Tags</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      /* background: linear-gradient(to right, #667eea, #764ba2); */
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 40px 50px;
+      border-radius: 8px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+      width: 420px;
+      max-width: 95%;
+      text-align: center;
+      border: #333 solid 1px;
+    
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .checkbox-group label {
+      font-size: 16px;
+      color: #444;
+      cursor: pointer;
+      transition: color 0.2s ease-in-out;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      accent-color: #002efa;
+      margin-right: 10px;
+      transform: scale(1.2);
+    }
+
+    .checkbox-group label:hover {
+      color: #002efa;
+    }
+
+    .output {
+      min-height: 30px;
+      margin-top: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: #002efa;
+      color: white;
+      padding: 6px 14px;
+      margin: 4px;
+      border-radius: 20px;
+      font-size: 14px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: background 0.3s;
+    }
+
+    .none-text {
+      font-size: 16px;
+      color: #888;
+      margin-top: 10px;
+    }
+
+    .footer-note {
+      font-size: 13px;
+      color: #aaa;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Choose Your Programming Languages</h2>
+    <div class="checkbox-group">
+      <label><input type="checkbox" value="C" onchange="updateSelection()"> C</label>
+      <label><input type="checkbox" value="C++" onchange="updateSelection()"> C++</label>
+      <label><input type="checkbox" value="Java" onchange="updateSelection()"> Java</label>
+      <label><input type="checkbox" value=".NET" onchange="updateSelection()"> .NET</label>
+      <label><input type="checkbox" value="PHP" onchange="updateSelection()"> PHP</label>
+    </div>
+    <div class="output" id="result"><div class="none-text">None</div></div>
+    <div class="footer-note">Select at least one language to see it here.</div>
+  </div>
+
+  <script>
+    function updateSelection() {
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+      const resultBox = document.getElementById('result');
+      resultBox.innerHTML = ''; // Clear previous tags
+
+      let selected = [];
+
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          selected.push(cb.value);
+        }
+      });
+
+      if (selected.length > 0) {
+        selected.forEach(lang => {
+          const tag = document.createElement('span');
+          tag.className = 'tag';
+          tag.textContent = lang;
+          resultBox.appendChild(tag);
+        });
+      } else {
+        const noneText = document.createElement('div');
+        noneText.className = 'none-text';
+        noneText.textContent = 'None';
+        resultBox.appendChild(noneText);
+      }
+    }
+  </script>
+</body>
+</html>

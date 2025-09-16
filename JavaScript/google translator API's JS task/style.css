@@ -1,0 +1,190 @@
+:root {
+  --bg-light: #f8f9fa;
+  --text-light: #333;
+  --bg-dark: #121212;
+  --text-dark: #f1f1f1;
+  --container-light: #ffffff;
+  --container-dark: #1f1f1f;
+  --primary: #007bff;
+  --primary-dark: #0056b3;
+  --accent-light: #e2f0d9;
+  --accent-dark: #2e3b2f;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-dark: rgba(0, 0, 0, 0.5);
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-light);
+  color: var(--text-light);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+.container {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 30px;
+  background-color: var(--container-light);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px var(--shadow-light);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.dark-mode .container {
+  background-color: var(--container-dark);
+  box-shadow: 0 8px 24px var(--shadow-dark);
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  padding: 14px;
+  font-size: 16px;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  resize: none;
+  background-color: #fff;
+  transition: border-color 0.2s;
+}
+
+textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+body.dark-mode textarea {
+  background-color: #2c2c2c;
+  color: var(--text-dark);
+  border-color: #444;
+}
+
+.dropdowns {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+select, .swap-btn {
+  padding: 10px 14px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 2px solid #ccc;
+  background: #f0f0f0;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+select:focus, .swap-btn:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+body.dark-mode select, body.dark-mode .swap-btn {
+  background-color: #2c2c2c;
+  color: var(--text-dark);
+  border-color: #444;
+}
+
+button {
+  padding: 12px 20px;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: var(--primary-dark);
+}
+
+#outputBox {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: var(--accent-light);
+  border-radius: 12px;
+  border: 1px solid #b0dab9;
+  font-size: 16px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+body.dark-mode #outputBox {
+  background-color: var(--accent-dark);
+  border-color: #3a4a3d;
+  color: var(--text-dark);
+}
+
+.output-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.output-controls button {
+  padding: 8px 12px;
+  font-size: 14px;
+  background-color: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+}
+
+.output-controls button:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+#modeToggle {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: var(--primary);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+#modeToggle:hover {
+  color: var(--primary-dark);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    margin: 20px;
+    padding: 20px;
+  }
+
+  .dropdowns {
+    flex-direction: column;
+  }
+
+  .output-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

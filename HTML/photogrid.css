@@ -1,0 +1,120 @@
+/* Css Grid Styling */
+
+*{
+  box-sizing: border-box;
+}
+body{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+h1{
+  text-align: center;
+  font-size: 4em;
+  font-family: Tahoma, sans-serif;
+}
+ul , li{
+  list-style: none;
+  padding: 0;
+  margin: 10px;
+}
+.grid-wrap{
+  position: relative;
+  margin: 0;
+  padding: 10px;
+}
+.grid-wrap ul{
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(100px,auto));
+  grid-auto-flow: dense;
+  grid-gap: 2px;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 0;
+}
+.grid-wrap ul li{
+  position: relative;
+}
+.grid-wrap ul li:nth-child(1){
+  /* this is for image 1 noodle with sauce alignment */
+  grid-row: span 2;
+  grid-column: span 4;
+  height: 500px;
+  width: 400px;
+}
+.grid-wrap ul li:nth-child(2){
+  /* this is for image 2 juice alignment */
+  grid-row: span 2;
+  grid-column: span 4;
+  height: 500px;
+  width: 400px;
+}
+.grid-wrap ul li:nth-child(3){
+  /* this is for image 4 noodle with sauce alignment */
+  grid-row: span 2;
+  grid-column: span 5;
+  width: 600px;
+  height: 600px;
+}
+.grid-wrap ul li:nth-child(4){
+  /* this is for image 5 burger alignment */
+  grid-row: span 2;
+  grid-column: span 6;
+  margin-left: 120px;
+  width: 587px;
+  height: 600px;
+}
+.grid-wrap ul li:nth-child(5){
+  /* this is for image 3 coffee alignment */
+  grid-row: span 2;
+  grid-column: span 3;
+  height: 500px;
+  width: 390px;
+}
+.grid-wrap ul li:nth-child(6){
+  /* this is for image 6 vertical flower alignment */
+  grid-row: span 3;
+  grid-column: span 4;
+  
+}
+.grid-wrap ul li:nth-child(7){
+   /* this is for image 7 idli alignment */
+  grid-row: span 2;
+  grid-column: span 4;
+}
+.grid-wrap ul li:nth-child(8){
+   /* this is for image 9 carrot juice alignment */
+  grid-row: span 2;
+  grid-column: span 5;
+  width: 800px;
+
+}
+.grid-wrap ul li:nth-child(9){
+   /* this is for image 10 flowers asthetic alignment */
+  grid-row: span 3;
+  grid-column: span 4;
+}
+.grid-wrap ul li:nth-child(10){
+   /* this is for image 11 juice greps alignment */
+  grid-row: span 2;
+  grid-column: span 5;
+  width: 800px;
+}
+.grid-wrap ul li:nth-child(11){
+  /* this is for image 8 spring onion noodles alignment */
+  grid-row: span 2;
+  grid-column: span 4;
+  width: 390px;
+}
+
+.grid-wrap ul img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 3px solid black;
+}
+.grid-wrap ul li:hover{
+  filter: opacity(0.8);
+  transition: .2s;
+  cursor: pointer;
+}

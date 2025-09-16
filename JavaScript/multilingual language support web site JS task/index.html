@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MultiLang Web</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🌍 MultiLang</div>
+    <select id="language" onchange="changeLanguage()">
+      <option value="en">English</option>
+      <option value="hi">हिंदी</option>
+      <option value="fr">Français</option>
+    </select>
+  </header>
+
+  <section class="hero">
+    <h1 id="hero-title"></h1>
+    <p id="hero-text"></p>
+    <button id="hero-button" class="btn"></button>
+  </section>
+
+  <section class="services">
+    <h2 id="service-title"></h2>
+    <div class="cards">
+      <div class="card">
+        <h3 id="service1-title"></h3>
+        <p id="service1-desc"></p>
+      </div>
+      <div class="card">
+        <h3 id="service2-title"></h3>
+        <p id="service2-desc"></p>
+      </div>
+      <div class="card">
+        <h3 id="service3-title"></h3>
+        <p id="service3-desc"></p>
+      </div>
+      <div class="card">
+        <h3 id="service4-title"></h3>
+        <p id="service4-desc"></p>
+      </div>
+      <div class="card">
+        <h3 id="service5-title"></h3>
+        <p id="service5-desc"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p id="footer-text"></p>
+    <div class="footer-contact">
+      <p>📞 +91 98765 43210 | ✉️ info@multilang.com</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

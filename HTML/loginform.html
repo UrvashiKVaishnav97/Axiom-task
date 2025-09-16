@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="loginform.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        ul {
+            display: flex;
+        }
+        li {
+            list-style: none;
+            padding-left: 25px;
+        }
+    </style>
+</head>
+<body class="bg-img" style="background-image: url(nature.jpeg); object-fit: cover; background-size: cover; height: 95vmin; backdrop-filter: blur(7px);">
+    <div>
+        <div >
+            <header class="header ">
+                <nav class="navbar">
+                    <ul>
+                        <li>Home</li>
+                        <li>News</li>
+                        <li>Contact</li>
+                        <li>About</li>
+                        <form action="" class="search-bar" style="padding-left: 560px;">
+                            <input type="text" name="search" placeholder="Search.."><i class="fa-solid fa-bars" style="margin-left: 97px;"></i>
+                        </form>
+                    </ul>
+                </nav>
+            </header>
+        </div>
+    </div>
+
+    <!-- Login Form Creation -->
+    <div class="container" style="backdrop-filter: blur(8px);">
+        <div class="item" style="color: aliceblue;">
+            <h2 class="logo"><i class="fa-solid fa-scroll"></i>Codehal</h2>
+            <div class="text-item">
+                <h2>Welcome! <br><span>To Our New Website.</span></h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit, Beatae, asperiores.</p>
+                <div class="social-icon">
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-square-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-section">
+            <div class="form-box">
+                <form action="">
+                    <h2>Sign In</h2>
+                    <div class="input-box" >
+                        <span class="icons" style="margin-left: 300px; margin-top: px;"><i class="fa-solid fa-envelope" style="margin-top: 20px;"></i></span>
+                        <input style="margin-top: -70px; position: relative;" type="email" required>
+                        <label for="email" >Email</label>
+                    </div>
+                    <div class="input-box">
+                        <div style="padding-top: 10px;">
+
+                            <span class="icons"style="margin-left: 300px; padding-top:20px;"><i class="fa-solid fa-lock"></i></span>
+                        </div>
+                        <input type="password" required>
+                        <label for="password">Password</label>
+                    </div>
+                    <div class="remember-password">
+                        <label for="remember"><input type="checkbox"> Remember Me</label>
+                        <a href="#">Forget Password</a>
+                    </div>
+                    <button type="submit" class="button">Log in</button>
+                    <div class="create-account">
+                        <p>Create A New Account? <a href="Registrationform2.html" class="register-link">Sign up</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

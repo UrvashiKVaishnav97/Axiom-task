@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Text Analyzer</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f7f9;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 600px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      resize: vertical;
+    }
+
+    .btn-group {
+      margin-top: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      flex: 1 1 45%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #007BFF;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .results {
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    .results p {
+      margin: 6px 0;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Text Analyzer</h2>
+    <textarea id="textInput" placeholder="Enter your text here..."></textarea>
+
+    <div class="btn-group">
+      <button onclick="analyzeText()">Analyze Text</button>
+      <button onclick="toggleCase()">Toggle Case</button>
+    </div>
+
+    <div id="results" class="results"></div>
+    <div id="errorMsg" class="error"></div>
+  </div>
+
+  <script>
+    function analyzeText() {
+      const text = document.getElementById('textInput').value.trim();
+      const results = document.getElementById('results');
+      const errorMsg = document.getElementById('errorMsg');
+
+      if (text.length === 0) {
+        errorMsg.textContent = "Please enter some text.";
+        results.innerHTML = '';
+        return;
+      }
+
+      errorMsg.textContent = "";
+
+      const words = text.split(/\s+/).filter(word => word !== '');
+      const vowels = text.match(/[aeiouAEIOU]/g) || [];
+      const consonants = text.match(/[a-zA-Z]/g)?.filter(ch => !'aeiouAEIOU'.includes(ch)) || [];
+
+      results.innerHTML = `
+        <p><strong>Word Count:</strong> ${words.length}</p>
+        <p><strong>Vowel Count:</strong> ${vowels.length}</p>
+        <p><strong>Consonant Count:</strong> ${consonants.length}</p>
+      `;
+    }
+
+    function toggleCase() {
+      const input = document.getElementById('textInput');
+      const errorMsg = document.getElementById('errorMsg');
+      const text = input.value.trim();
+
+      if (text.length === 0) {
+        errorMsg.textContent = "No text to convert case.";
+        return;
+      }
+
+      errorMsg.textContent = "";
+
+      // Check if text is all upper or all lower
+      if (text === text.toUpperCase()) {
+        input.value = text.toLowerCase();
+      } else if (text === text.toLowerCase()) {
+        input.value = text.toUpperCase();
+      } else {
+        // Mixed case - show alert
+        alert("Text has mixed casing. Converting to lowercase.");
+        input.value = text.toLowerCase();
+      }
+    }
+  </script>
+
+</body>
+</html>

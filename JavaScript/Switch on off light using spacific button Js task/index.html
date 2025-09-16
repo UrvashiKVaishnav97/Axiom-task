@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Realistic Table Lamp</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at center, #1e1e1e 0%, #0d0d0d 100%);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .lamp-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lamp {
+      position: relative;
+      width: 120px;
+      height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Lamp Shade */
+    .shade {
+      width: 120px;
+      height: 90px;
+      background: linear-gradient(to bottom, #666, #444);
+      border-top-left-radius: 60px;
+      border-top-right-radius: 60px;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.4);
+      position: relative;
+      z-index: 2;
+      transition: background 0.4s;
+    }
+
+    /* Bulb glow inside shade */
+    .light {
+      position: absolute;
+      top: 65px;
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle, #fffacd 0%, #ffeb3b 80%);
+      border-radius: 50%;
+      box-shadow: 0 0 60px 30px rgba(255, 241, 118, 0.6);
+      opacity: 0;
+      transition: opacity 0.4s;
+      z-index: 1;
+    }
+
+    /* Neck */
+    .neck {
+      width: 8px;
+      height: 90px;
+      background: linear-gradient(to bottom, #888, #444);
+      z-index: 0;
+    }
+
+    /* Base */
+    .base {
+      width: 100px;
+      height: 20px;
+      background: radial-gradient(circle, #333, #111);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      margin-top: 5px;
+    }
+
+    /* When light is ON */
+    .lamp.on .light {
+      opacity: 1;
+    }
+
+    .lamp.on .shade {
+      background: linear-gradient(to bottom, #ffe082, #ffca28);
+    }
+
+    /* Switch Button */
+    .btn {
+      margin-top: 50px;
+      padding: 12px 40px;
+      font-size: 1rem;
+      font-weight: bold;
+      background: #03dac6;
+      color: #111;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 12px rgba(3, 218, 198, 0.5);
+    }
+
+    .btn:hover {
+      background: #00bfa5;
+      box-shadow: 0 6px 18px rgba(0, 191, 165, 0.7);
+    }
+
+    /* Status Text */
+    .status {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      color: #aaa;
+      transition: color 0.3s ease;
+    }
+
+    .lamp.on ~ .status {
+      color: #ffeb3b;
+      text-shadow: 0 0 10px #ffeb3b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="lamp-wrapper">
+    <div class="lamp" id="lamp">
+      <div class="shade"></div>
+      <div class="light" id="light"></div>
+      <div class="neck"></div>
+      <div class="base"></div>
+    </div>
+    <button class="btn" onclick="toggleLamp()" id="toggleBtn">Turn ON</button>
+    <div class="status" id="status">Lamp is OFF</div>
+  </div>
+
+  <script>
+    const lamp = document.getElementById('lamp');
+    const btn = document.getElementById('toggleBtn');
+    const status = document.getElementById('status');
+
+    let isOn = false;
+
+    function toggleLamp() {
+      isOn = !isOn;
+      lamp.classList.toggle('on', isOn);
+      btn.textContent = isOn ? 'Turn OFF' : 'Turn ON';
+      status.textContent = isOn ? 'Lamp is ON' : 'Lamp is OFF';
+    }
+  </script>
+
+</body>
+</html>

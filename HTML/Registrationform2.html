@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <link rel="stylesheet" href="index.css">
+</head>
+<style>
+
+
+.container{
+width: 60%;
+height: auto;
+background-color: rgb(249, 249, 245);
+margin-right: auto;
+margin-left: auto;
+color: rgb(1, 29, 29);
+
+}
+
+  .registerbtn {
+  background-color: #6d06eb;
+  color: white;
+  padding: 9px 8px;
+  margin: 5px 0;
+  border: none;
+  cursor: pointer;
+  width: 35%;
+  opacity: 0.9;
+  margin-left: 60px;
+}
+
+input{
+  width: 300px;
+}
+
+</style>
+<body>
+  <div class="container" style=" margin-top: 20px;  border: 1px solid black;">
+    <form autocomplete="on"> 
+   
+        <h1 style="text-align: center;">Registration form</h1>
+
+        <div class="fs">
+          
+            <div class="" style="margin-left: 250px ;">
+            <p>kindly fill in this form to register.</p>
+            
+            <label for="Username"><b>Username</b></label><br><br>
+            <input style="width: 300px;" type="text" placeholder="Enter username" name="username" id="username" required>
+            <br> <br>
+            <label for="email"><b>Email</b></label><br><br>
+            <input type="text" placeholder="Enter Email" name="email" id="email" required>
+            <br> <br>
+        
+            <label for="psw"><b>Password</b></label><br><br>
+            <input type="password" placeholder="Enter Password" name="psw" id="psw" required>
+            <br> <br>
+        
+            <label for="psw-repeat"><b>Repeat Password</b></label><br><br>
+            <input type="password" placeholder="Repeat Password" name="psw-repeat" id="psw-repeat" required>
+            <br> <br>
+            <button type="submit" class="registerbtn" >Register</button>
+
+          <div class="signin" style="margin: 40px;">
+            <p>Already have an account? <a href="loginform.html">Log in</a>.</p>
+
+          </div>
+           </div>
+           </div>
+
+    </form>
+  </div>
+</body>
+</html>

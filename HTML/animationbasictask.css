@@ -1,0 +1,91 @@
+.box{
+height: 100px;
+width: 100px;
+background-color: purple;
+animation-name: example;
+animation-duration: 3s;
+}
+
+@keyframes example {
+    0%   {background-color: orange;}
+    25%  {background-color: rgb(0, 255, 234);}
+    50%  {background-color: blue;}
+    100% {background-color: green;}
+}
+
+/* box movement using animation from left to top */
+.box1{
+        width: 150px;
+        height: 150px;
+        background-color: rgb(255, 0, 191);
+        position: relative;
+        animation-name: example;
+        animation-duration: 4s;
+        animation-delay: 3s;
+}
+
+ @keyframes example {
+        0%   {background-color:aqua; left:0px; top:0px;}
+        25%  {background-color:yellow; left:200px; top:0px;}
+        50%  {background-color:blue; left:200px; top:200px;}
+        75%  {background-color:green; left:0px; top:200px;}
+        100% {background-color:black; left:0px; top:0px;}
+    }
+    /* use to count how many times we want animation using iteration count */
+    .box2{
+        width: 150px;
+        height: 150px;
+        background-color: rgb(218, 24, 24);
+        position: relative;
+        animation-name: example;
+        animation-duration: 4s;
+        border-radius: 20%;
+        /* animation-iteration-count: 3; */
+        animation-iteration-count: infinite;
+}
+
+@keyframes example {
+        0%   {background-color:rgb(255, 0, 13); left:0px; top:0px;}
+        25%  {background-color:yellow; left:200px; top:0px;}
+        50%  {background-color:blue; left:200px; top:200px;}
+        75%  {background-color:green; left:0px; top:200px;}
+        100% {background-color:black; left:0px; top:0px;}
+    }
+
+    /* used for animation direction in alternate it moves forward as well as backward */
+    .box3{
+        width: 210px;
+height: 210px;
+background-color: red;
+position: relative;
+animation-name: example;
+animation-duration: 4s;
+border-radius: 50%;
+animation-direction: alternate;
+}
+
+@keyframes example {
+0%   {background-color:red; left:0px; top:0px;}
+25%  {background-color:yellow; left:200px; top:0px;}
+50%  {background-color:blue; left:200px; top:200px;}
+75%  {background-color:green; left:0px; top:200px;}
+100% {background-color:red; left:0px; top:0px;}
+}
+
+/* animation in forward directoion useing fill mode */
+.box4{
+    width: 100px;
+  height: 100px;
+  background: rgb(135, 121, 121);
+  position: relative;
+  animation-name: example;
+  animation-duration: 3s;
+  animation-fill-mode: forwards;
+}
+
+@keyframes example {
+    0%   {background-color:red; left:0px; top:0px;}
+    25%  {background-color:yellow; left:200px; top:0px;}
+
+    
+}

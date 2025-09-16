@@ -1,0 +1,183 @@
+.container{
+
+}
+
+.gridcontainer{
+    
+    /* border: 2px solid white; */
+  display: grid;
+  background-color: rgb(243, 241, 243);
+
+  height: 96vh;
+  display: grid;
+  grid-template-columns: auto auto  auto;
+
+}
+
+.img1{
+  height: 250px;
+  width: 300px;
+}
+
+.box1 {
+  height: 250px;
+  background-image:url() ;
+  margin: 10px;
+  width: 300px;
+  text-align: center;
+  background: #876;
+  border: 1px solid black;
+}
+
+.img2{
+  height: 250px;
+  width: 300px;
+}
+
+.box2 {
+  height: 250px;
+  background-image:url() ;
+  margin: 10px;
+  width: 300px;
+  text-align: center;
+  background: #876;
+  border: 1px solid black;
+}
+
+.img3{
+height: 250px;
+width: 300px;
+}
+
+.box3 {
+height: 250px;
+background-image:url() ;
+margin: 10px;
+width: 300px;
+text-align: center;
+background: #876;
+border: 1px solid black;
+}
+
+.img4{
+height:400px;
+width: 200px;
+}
+
+.box4 {
+height: 400px;
+background-image:url() ;
+width: 200px;
+text-align: center;
+background: #876;
+border: 1px solid black;
+margin-top: 11px;
+grid-row:1 / 4 ;
+grid-column:4/ 4;
+}
+
+.img5{
+height: 400px;
+width: 200px;
+}
+
+.box5 {
+height: 400px;
+background-image:url() ;
+width: 200px;
+text-align: center;
+background: #ec2d2d; 
+border: 1px solid black;
+}
+
+.img6{
+height: 300px;
+width: 300px;
+}
+
+.box6 {
+height: 300px;
+background-image:url() ;
+width: 300px;
+margin-left: -110px;
+text-align: center;  background: #876;
+border: 1px solid black;
+grid-column: 2/3;
+}
+
+.img7{
+height: 250px;
+width: 250px;
+}
+
+.box7{
+height: 250px;
+background-image:url() ;
+margin: 10px;
+width: 250px;
+margin-left: -110px;
+background: #876;
+border: 1px solid black;
+grid-row: 7/6;
+
+}
+
+.img8{
+height: 250px;
+width: 250px;
+}
+
+.box8 {
+height: 250px;
+background-image:url() ;
+margin: 10px;
+width: 250px;
+text-align: center;
+background: #876;
+border: 1px solid black;
+}
+
+.img9{
+  height: 250px;
+  width: 250px;
+}
+
+.box9 {
+  height: 250px;
+  background-image:url() ;
+  margin: 10px;
+  width: 250px;
+  text-align: center;
+  background: #876;
+  border: 1px solid black;
+}
+
+.img10{
+  height: 250px;
+  width: 250px;
+}
+
+.box10 {
+  height: 250px;
+  background-image:url() ;
+  margin: 10px;
+  width: 250px;
+  text-align: center;
+  background: #876;
+  border: 1px solid black;
+}
+
+.img11{
+  height: 250px;
+  width: 250px;
+}
+
+.box11 {
+  height: 250px;
+  background-image:url() ;
+  margin: 10px;
+  width: 250px;
+  text-align: center;
+  background: #876;
+  border: 1px solid black;
+}

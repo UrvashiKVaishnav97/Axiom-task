@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Custom Webcam App</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #121212;
+      color: #fff;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .webcam-container {
+      background: #1f1f1f;
+      border: 2px solid #333;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 255, 200, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    video {
+      width: 480px;
+      height: 360px;
+      border-radius: 10px;
+      background: #000;
+      border: 2px solid #444;
+      margin-bottom: 15px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .start-btn {
+      background-color: #1c0124;
+      color: white;
+    }
+
+    .start-btn:hover {
+      background-color: #a80000;
+    }
+
+    .stop-btn {
+      background-color: #0000d6;
+      color: white;
+    }
+
+    .stop-btn:hover {
+      background-color: #cc4b4b;
+    }
+  </style>
+</head>
+<body>
+  <h1>Custom Webcam Interface</h1>
+  <div class="webcam-container">
+    <video id="webcam" autoplay playsinline></video>
+    <div class="controls">
+      <button class="start-btn" onclick="startWebcam()">On Webcam</button>
+      <button class="stop-btn" onclick="stopWebcam()">Off Webcam</button>
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById('webcam');
+    let stream;
+
+    async function startWebcam() {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        video.srcObject = stream;
+      } catch (error) {
+        alert('Unable to access webcam: ' + error);
+      }
+    }
+
+    function stopWebcam() {
+      if (stream) {
+        const tracks = stream.getTracks();
+        tracks.forEach(track => track.stop());
+        video.srcObject = null;
+      }
+    }
+  </script>
+</body>
+</html>
